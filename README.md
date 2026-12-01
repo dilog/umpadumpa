@@ -33,7 +33,7 @@ UmpaDumpa is a free, open-source macOS GUI to clone, dump and restore remote MyS
 
 ## Download and installation
 
-**Requires macOS 15 (Sequoia) or later.** Apple Silicon and Intel are both supported.
+**Requires macOS 26 (Tahoe) or later.** Apple Silicon and Intel are both supported.
 
 Download the latest release from the [Releases page](https://github.com/dilog/umpadumpa/releases):
 
@@ -51,8 +51,8 @@ First launch: open **Settings** (⌘,) and set the paths to `mysqldump` and `mys
 
 | Item | Detail |
 |------|--------|
-| **macOS** | 15 (Sequoia) or later |
-| **Architecture** | Apple Silicon (native), Intel (rosetta) |
+| **macOS** | 26 (Tahoe) or later |
+| **Architecture** | Universal binary — Apple Silicon and Intel (x86_64) |
 | **MySQL/MariaDB clients** | `mysql` and `mysqldump` from MySQL 8.0.x or MariaDB 10.6.x+ |
 | **SSH** | OpenSSH (shipped with macOS) — required only for remote sources |
 
@@ -81,11 +81,14 @@ UmpaDumpa does **not** bundle MySQL binaries. It shells out to `mysql` and `mysq
 - **No network calls** to external services. The app communicates only with the MySQL servers you configure.
 - **No telemetry or analytics.**
 - **Destructive operations** (drop database, backup) require explicit confirmation.
+- **Credentials are never placed on a command line.** Database passwords reach the `mysql`/`mysqldump` processes through the `MYSQL_PWD` environment variable; SSH passwords and key passphrases are handed to OpenSSH through a temporary `SSH_ASKPASS` helper.
+- **SSH host keys are verified** against your `known_hosts`. A host seen for the first time is accepted on first connection (trust on first use); a *changed* key aborts the connection.
+- **SSH tunnels** are local-forward only (`ssh -N -L`), bound to a loopback port chosen at runtime and closed when the pull ends.
 
 ## Building from source
 
 ```bash
-# Requires Xcode 16+ and macOS 15+
+# Requires Xcode 26+ and macOS 26+
 cd umpadumpa.xcodeproj
 xcodebuild -scheme umpadumpa -configuration Release -archivePath build/distribute archive
 ```

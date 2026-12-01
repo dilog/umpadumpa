@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UmpaDumpa — MySQL &amp; MariaDB Database Sync for macOS</title>
+<meta name="description" content="UmpaDumpa is a free, open-source macOS app to clone, dump and restore remote MySQL and MariaDB databases locally. SSH tunneling, reusable sync recipes, one-click pull to your dev machine.">
+<meta name="keywords" content="MySQL macOS app, MariaDB GUI, mysqldump GUI, database sync macOS, pull remote database locally, SSH tunnel MySQL, database clone tool, restore SQL dump macOS">
+<link rel="canonical" href="https://dilog.github.io/umpadumpa/">
+<meta name="author" content="Gabriele Di Lorenzo">
+<meta name="robots" content="index, follow">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UmpaDumpa">
+<meta property="og:title" content="UmpaDumpa — MySQL &amp; MariaDB Database Sync for macOS">
+<meta property="og:description" content="Your remote database. Locally. In one click. A free, open-source macOS GUI to clone, dump and restore remote MySQL and MariaDB databases, with SSH tunneling and reusable sync recipes.">
+<meta property="og:url" content="https://dilog.github.io/umpadumpa/">
+<meta property="og:image" content="https://dilog.github.io/umpadumpa/screenshots/01-connections-web.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="UmpaDumpa — MySQL &amp; MariaDB Database Sync for macOS">
+<meta name="twitter:description" content="Your remote database. Locally. In one click. Free, open-source macOS GUI for pulling MySQL/MariaDB databases to your dev machine.">
+<meta name="twitter:image" content="https://dilog.github.io/umpadumpa/screenshots/01-connections-web.png">
+
+<link rel="icon" type="image/png" href="screenshots/00-logo-web.png">
+<link rel="apple-touch-icon" href="screenshots/00-logo-web.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "UmpaDumpa",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "macOS 26 (Tahoe) or later",
+  "description": "A free, open-source macOS GUI to clone, dump and restore remote MySQL and MariaDB databases locally, with SSH tunneling and reusable sync recipes.",
+  "url": "https://dilog.github.io/umpadumpa/",
+  "downloadUrl": "https://github.com/dilog/umpadumpa/releases/latest",
+  "image": "https://dilog.github.io/umpadumpa/screenshots/01-connections-web.png",
+  "softwareVersion": "1.1",
+  "license": "https://github.com/dilog/umpadumpa/blob/main/LICENSE",
+  "author": { "@type": "Person", "name": "Gabriele Di Lorenzo" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+
+<style>
+  :root{
+    --bg:#ffffff; --fg:#16181d; --muted:#5b6472; --card:#f5f6f8;
+    --line:#e3e6ea; --accent:#0a7cff; --accent-fg:#ffffff;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e1014; --fg:#eceef2; --muted:#9aa4b2; --card:#171a20;
+      --line:#242832; --accent:#4c9dff; --accent-fg:#08111d;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--fg);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:940px; margin:0 auto; padding:0 24px}
+  header.hero{text-align:center; padding:72px 0 40px}
+  header.hero img.logo{width:128px; height:auto; margin-bottom:20px}
+  h1{font-size:clamp(1.9rem,4.4vw,2.9rem); line-height:1.15; margin:0 0 14px; letter-spacing:-.02em}
+  .tagline{font-size:clamp(1.05rem,2.1vw,1.3rem); color:var(--muted); margin:0 auto; max-width:640px}
+  .claim{display:inline-block; margin:22px 0 0; padding:8px 16px; border:1px solid var(--line); border-radius:999px; font-weight:600; font-size:.95rem}
+  .cta{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin:32px 0 0}
+  .btn{display:inline-flex; align-items:center; gap:8px; padding:12px 22px; border-radius:10px; text-decoration:none; font-weight:600; font-size:1rem; border:1px solid transparent; transition:transform .12s ease, opacity .12s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:var(--accent); color:var(--accent-fg)}
+  .btn-ghost{border-color:var(--line); color:var(--fg); background:transparent}
+  .shot{margin:48px 0 8px; text-align:center}
+  .shot img{width:100%; height:auto; border-radius:14px; border:1px solid var(--line); box-shadow:0 18px 48px rgba(0,0,0,.14)}
+  section{padding:44px 0; border-top:1px solid var(--line)}
+  h2{font-size:1.45rem; margin:0 0 20px; letter-spacing:-.01em}
+  h3{font-size:1.05rem; margin:0 0 6px}
+  p{margin:0 0 14px}
+  .lead{font-size:1.08rem; color:var(--muted); max-width:720px}
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px}
+  .card p{margin:0; color:var(--muted); font-size:.94rem}
+  ul.plain{list-style:none; padding:0; margin:0}
+  ul.plain li{padding:9px 0 9px 28px; border-bottom:1px solid var(--line); position:relative}
+  ul.plain li:last-child{border-bottom:0}
+  ul.plain li::before{content:"✓"; position:absolute; left:0; color:var(--accent); font-weight:700}
+  code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.9em}
+  pre{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; overflow-x:auto; margin:0 0 14px}
+  code{background:var(--card); padding:2px 6px; border-radius:5px}
+  pre code{background:none; padding:0}
+  a{color:var(--accent)}
+  footer{padding:36px 0 64px; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; text-align:center}
+  footer a{color:var(--muted); text-decoration:underline}
+  .note{font-size:.9rem; color:var(--muted)}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="hero">
+  <img class="logo" src="screenshots/00-logo-web.png" alt="UmpaDumpa app icon" width="128" height="128">
+  <h1>UmpaDumpa — MySQL &amp; MariaDB<br>Database Sync for macOS</h1>
+  <p class="tagline">A free, open-source macOS GUI to clone, dump and restore remote MySQL and MariaDB databases locally, with SSH tunneling and reusable sync recipes.</p>
+  <div class="claim">Your remote database. Locally. In one click.</div>
+  <div class="cta">
+    <a class="btn btn-primary" href="https://github.com/dilog/umpadumpa/releases/latest">Download for macOS</a>
+    <a class="btn btn-ghost" href="https://github.com/dilog/umpadumpa">View on GitHub</a>
+  </div>
+</header>
+
+<div class="shot">
+  <img src="screenshots/01-connections-web.png" alt="UmpaDumpa showing the Connections sidebar and a database pull form" width="1400" height="875" loading="eager">
+</div>
+
+<section>
+  <h2>Not another SQL client</h2>
+  <p class="lead">UmpaDumpa is not a general-purpose database client. It does exactly one job: taking a database from a remote server and putting a working copy on your Mac. If you spend your week pulling production dumps to debug locally, this is the tool.</p>
+</section>
+
+<section>
+  <h2>Features</h2>
+  <div class="grid">
+    <div class="card"><h3>One-click pull</h3><p>Save a server once, define source and destination once, then repeat the whole dump-and-restore with a single click.</p></div>
+    <div class="card"><h3>SSH tunneling</h3><p>Reach databases that only listen on localhost of a remote server, without exposing them to the network.</p></div>
+    <div class="card"><h3>Reusable recipes</h3><p>Source database, destination database, charset, table subset and overrides are stored as a recipe you can run again.</p></div>
+    <div class="card"><h3>Table subsets</h3><p>Pull only the tables you need for a debugging session instead of a multi-gigabyte database.</p></div>
+    <div class="card"><h3>Passwords in the Keychain</h3><p>Credentials are stored in the macOS Keychain, never in plain text on disk.</p></div>
+    <div class="card"><h3>Guarded by design</h3><p>Existing destination databases abort the operation unless you explicitly confirm, and drop is never the default.</p></div>
+    <div class="card"><h3>Pull history</h3><p>Every run is logged locally so you can see what was pulled, from where and when.</p></div>
+    <div class="card"><h3>MySQL and MariaDB</h3><p>Works with the <code>mysql</code> and <code>mysqldump</code> clients already installed on your machine.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Use cases</h2>
+  <ul class="plain">
+    <li>Refresh your local development database from staging or production before debugging.</li>
+    <li>Reproduce a customer-reported bug against real data without touching the live server.</li>
+    <li>Work offline on a train with a complete local copy of a remote database.</li>
+    <li>Keep a recent dump of a small project without memorizing <code>mysqldump</code> flags every time.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Requirements</h2>
+  <ul class="plain">
+    <li>macOS 26 (Tahoe) or later, Apple Silicon or Intel.</li>
+    <li>MySQL 8.0.x or MariaDB 10.6+ client tools installed on the Mac.</li>
+    <li>SSH access to the remote server, if the database is not reachable directly.</li>
+  </ul>
+  <p class="note" style="margin-top:16px">UmpaDumpa does not bundle the MySQL client binaries. Install them with Homebrew:</p>
+<pre><code>brew install mysql-client@8.0
+# or
+brew install mariadb</code></pre>
+</section>
+
+<section>
+  <h2>Getting started</h2>
+  <p>Download the latest notarized release, drag <strong>UmpaDumpa.app</strong> into Applications, add a connection, create a recipe and press pull.</p>
+  <p><a class="btn btn-primary" href="https://github.com/dilog/umpadumpa/releases/latest">Download UmpaDumpa</a></p>
+</section>
+
+<section>
+  <h2>Security and privacy</h2>
+  <p>Passwords live in the macOS Keychain. Temporary dump files are written to the system temp directory and removed after import. Destructive operations require explicit confirmation, and the app does not phone home: there is no analytics, no telemetry and no account.</p>
+  <p>To report a vulnerability, please read <a href="https://github.com/dilog/umpadumpa/blob/main/SECURITY.md">SECURITY.md</a> and write privately instead of opening a public issue.</p>
+</section>
+
+<section>
+  <h2>Open source</h2>
+  <p>UmpaDumpa is released under the MIT license. Source code, architecture decision records and issue tracker are on GitHub.</p>
+  <p><a href="https://github.com/dilog/umpadumpa">github.com/dilog/umpadumpa</a></p>
+</section>
+
+<footer>
+  <p>UmpaDumpa — built by Gabriele Di Lorenzo. MIT licensed.</p>
+  <p><a href="https://github.com/dilog/umpadumpa">GitHub</a> · <a href="https://github.com/dilog/umpadumpa/releases">Releases</a> · <a href="https://github.com/dilog/umpadumpa/blob/main/SECURITY.md">Security</a> · <a href="https://github.com/dilog/umpadumpa/blob/main/LICENSE">License</a></p>
+</footer>
+
+</div>
+</body>
+</html>
